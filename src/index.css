@@ -1,0 +1,541 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --ink: #2A1F18;
+  --cream: #FAF6EE;
+  --chalk: #FFFFFF;
+  --accent: #FF6B35;
+  --accent-warm: #FFB07A;
+  --line: rgba(42,31,24,0.08);
+  --line-strong: rgba(42,31,24,0.14);
+  --shadow-1: 0 1px 2px rgba(42,31,24,0.05);
+  --shadow-2: 0 1px 2px rgba(42,31,24,0.04), 0 4px 14px rgba(42,31,24,0.06);
+  --shadow-hover: 0 4px 18px rgba(42,31,24,0.10);
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  letter-spacing: 0;
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: contain;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+.font-pixel {
+  font-family: 'Press Start 2P', system-ui, monospace;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+.font-mono { font-family: 'VT323', monospace; font-size: 16px; line-height: 1.2; }
+
+.label-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(42,31,24,0.55);
+}
+
+/* ---------- modern cream backdrop ---------- */
+.parchment {
+  background:
+    radial-gradient(60% 50% at 50% 0%, #FFF6E5 0%, transparent 60%),
+    var(--cream);
+}
+
+/* modern panel */
+.panel {
+  background: var(--chalk);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-2);
+  position: relative;
+}
+.panel.thin {
+  border-radius: 10px;
+  box-shadow: var(--shadow-1);
+}
+.panel.flush {
+  background: rgba(255,255,255,0.6);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+/* hairline divider */
+.pixel-divider {
+  height: 1px;
+  background: var(--line);
+}
+
+/* ---------- the CRT screen (kept fully pixel) ---------- */
+.tama-screen {
+  position: relative;
+  border: 3px solid var(--ink);
+  background: #0E1A12;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 2px #1c2b1f,
+    0 4px 0 0 var(--ink),
+    0 0 0 4px var(--cream),
+    0 0 0 5px var(--ink);
+  image-rendering: pixelated;
+}
+.tama-screen .scanlines {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 80% at 50% 50%, transparent 60%, rgba(0,0,0,0.25));
+  mix-blend-mode: multiply;
+  z-index: 6;
+}
+.tama-screen .crt-flicker {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background: rgba(255,255,255,0.04);
+  animation: flicker 6s steps(2) infinite;
+  z-index: 7;
+}
+@keyframes flicker {
+  0%, 96%, 100% { opacity: 0; }
+  97% { opacity: 0.5; }
+  98% { opacity: 0.1; }
+  99% { opacity: 0.6; }
+}
+.tama-screen svg, .tama-screen img {
+  shape-rendering: crispEdges;
+  image-rendering: pixelated;
+}
+
+/* ---------- tabs (modern pills) ---------- */
+.tab-pill {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(42,31,24,0.55);
+  border: 1px solid transparent;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+  cursor: pointer;
+}
+.tab-pill:hover { background: rgba(42,31,24,0.06); color: var(--ink); }
+.tab-pill.active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+/* ---------- creature ---------- */
+.creature {
+  display: inline-block;
+  filter: drop-shadow(2px 4px 0 rgba(0,0,0,0.55));
+  animation: breathe 4.2s ease-in-out infinite, sway 3.2s ease-in-out infinite;
+  transform-origin: center bottom;
+  position: relative;
+}
+.creature.sleeping { animation: snooze 4s ease-in-out infinite; }
+.creature.happy   { animation: happy-bounce 1.2s ease-in-out infinite, sway 2.6s ease-in-out infinite; }
+.creature.sad     { animation: droop 5s ease-in-out infinite; }
+.creature.evolve  { animation: evolve-pulse 1.4s steps(8) 1; }
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50%      { transform: scale(1.05) translateY(-2px); }
+}
+@keyframes sway {
+  0%, 100% { transform: translateX(-2px) rotate(-1deg); }
+  50%      { transform: translateX(2px)  rotate(1deg);  }
+}
+@keyframes snooze {
+  0%, 100% { transform: scale(0.97) rotate(-2deg); opacity: 0.85; }
+  50%      { transform: scale(1.0)  rotate(-1deg); opacity: 1;    }
+}
+@keyframes happy-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40%      { transform: translateY(-10px) scale(1.06); }
+  60%      { transform: translateY(-4px) scale(1.02); }
+}
+@keyframes droop {
+  0%, 100% { transform: scale(0.95) translateY(2px); filter: saturate(0.7) drop-shadow(2px 4px 0 rgba(0,0,0,0.55)); }
+  50%      { transform: scale(0.96) translateY(4px); filter: saturate(0.6) drop-shadow(2px 4px 0 rgba(0,0,0,0.55)); }
+}
+@keyframes evolve-pulse {
+  0%   { transform: scale(1);   filter: brightness(1) hue-rotate(0deg); }
+  40%  { transform: scale(1.4); filter: brightness(1.6) saturate(1.4) hue-rotate(20deg); }
+  100% { transform: scale(1);   filter: brightness(1) hue-rotate(0deg); }
+}
+
+.creature .blink {
+  position: absolute; left: 22%; right: 22%;
+  top: 32%; height: 6%;
+  background: rgba(20,10,5,0.85);
+  transform: scaleY(0);
+  transform-origin: center;
+  border-radius: 1px;
+  animation: blink 6s steps(2) infinite;
+  pointer-events: none;
+}
+@keyframes blink {
+  0%, 96%, 100% { transform: scaleY(0); }
+  97%, 99%      { transform: scaleY(1); }
+}
+
+/* ---------- ambient ember particles ---------- */
+.ember {
+  position: absolute;
+  width: 3px; height: 3px;
+  background: #FFB07A;
+  box-shadow:
+    2px 0 0 #FF8A4C, 0 -2px 0 #FFD79A, -2px 0 0 #D85A2A,
+    0 2px 0 #FF7E73;
+  opacity: 0.9;
+  animation: rise linear infinite;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.ember.s2 { transform: scale(0.7); opacity: 0.7; }
+.ember.s3 { transform: scale(0.5); opacity: 0.5; }
+@keyframes rise {
+  0%   { transform: translate3d(0, 100%, 0) scale(1); opacity: 0; }
+  10%  { opacity: 0.95; }
+  100% { transform: translate3d(var(--dx, 8px), -110%, 0) scale(0.6); opacity: 0; }
+}
+
+/* glow */
+.habitat-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(50% 40% at 50% 70%, var(--glow, rgba(255,138,76,0.45)) 0%, transparent 75%);
+  pointer-events: none;
+  transition: background 800ms ease;
+  mix-blend-mode: screen;
+}
+
+/* ---------- speech bubble (kept pixel — inside screen) ---------- */
+.speech {
+  position: relative;
+  background: var(--chalk);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  padding: 5px 8px;
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  color: var(--ink);
+  box-shadow: 2px 2px 0 0 var(--ink);
+  animation: bubble-in 220ms steps(3);
+  line-height: 1.1;
+}
+.speech::after {
+  content: '';
+  position: absolute;
+  bottom: -8px; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid var(--ink);
+}
+@keyframes bubble-in {
+  0% { opacity: 0; transform: translateY(6px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- stat bars (smooth modern) ---------- */
+.statbar {
+  position: relative;
+  height: 8px;
+  background: rgba(42,31,24,0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.statbar > .fill {
+  position: absolute; inset: 0;
+  border-radius: 999px;
+  transform-origin: left center;
+  transition: width 600ms cubic-bezier(0.4, 0, 0.2, 1), background 600ms ease;
+}
+/* (in-screen variant if needed: keep pixel stripes) */
+.statbar.pixelated {
+  height: 12px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+.statbar.pixelated > .fill {
+  border-radius: 0;
+  background-image:
+    repeating-linear-gradient(90deg,
+      rgba(0,0,0,0.0) 0 5px,
+      rgba(0,0,0,0.22) 5px 7px);
+}
+
+/* ---------- modern care buttons ---------- */
+.care-btn {
+  position: relative;
+  border-radius: 12px;
+  padding: 12px 8px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--chalk);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+  transition: transform 120ms ease, box-shadow 150ms ease, background 150ms ease, opacity 200ms ease;
+  cursor: pointer;
+}
+.care-btn:hover {
+  background: #FFF7EB;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-hover);
+}
+.care-btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-1);
+}
+.care-btn:disabled {
+  opacity: 0.45; cursor: not-allowed;
+  transform: none; box-shadow: var(--shadow-1);
+}
+.care-btn .ring {
+  position: absolute; left: 8px; right: 8px; bottom: 6px;
+  height: 3px; background: rgba(42,31,24,0.10);
+  overflow: hidden;
+  border-radius: 999px;
+}
+.care-btn .ring > .fill {
+  height: 100%; background: linear-gradient(90deg, var(--accent), #FF7E73);
+  border-radius: 999px;
+}
+.care-btn-accent {
+  background: var(--accent);
+  color: var(--chalk);
+  border-color: transparent;
+}
+.care-btn-accent:hover { background: #ff5a1f; }
+
+/* ---------- celebration overlay ---------- */
+.overlay {
+  position: fixed; inset: 0;
+  background: radial-gradient(60% 50% at 50% 50%, rgba(255,233,200,0.92), rgba(255, 220, 180, 0.7));
+  display: flex; align-items: center; justify-content: center;
+  z-index: 50;
+  animation: fade-in 240ms steps(3);
+}
+@keyframes fade-in { from {opacity:0;} to {opacity:1;} }
+
+.sparkle {
+  position: absolute;
+  width: 5px; height: 5px;
+  animation: sparkle 1.4s steps(4) infinite;
+  pointer-events: none;
+}
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.3); }
+  50%      { opacity: 1; transform: scale(1.6); }
+}
+
+/* ---------- spell flash ---------- */
+.spell-flash {
+  position: absolute; inset: 0;
+  z-index: 4; pointer-events: none;
+  animation: flash 1.6s steps(8) forwards;
+  mix-blend-mode: screen;
+}
+.spell-flash.flame-sweep { background: radial-gradient(50% 60% at 50% 70%, rgba(255,140,80,0.8), transparent 70%); }
+.spell-flash.golden-glow { background: radial-gradient(60% 70% at 50% 50%, rgba(255,225,160,0.8), transparent 70%); }
+.spell-flash.forge-pulse { background: radial-gradient(70% 80% at 50% 60%, rgba(255,90,80,0.7),  transparent 70%); }
+.spell-flash.ember-burst { background: radial-gradient(80% 90% at 50% 60%, rgba(255,180,90,0.95), transparent 70%); }
+@keyframes flash {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------- play orbs ---------- */
+.orb {
+  position: absolute;
+  width: 40px; height: 40px;
+  background:
+    radial-gradient(circle at 30% 30%, #FFEACB 0 30%, #FFB07A 30% 60%, #FF7E73 60% 100%);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(255,138,76,0.4);
+  cursor: pointer;
+  animation: orb-float 3s steps(8) infinite;
+  user-select: none;
+}
+.orb.popped { animation: orb-pop 380ms steps(4) forwards; }
+@keyframes orb-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-6px) scale(1.05); }
+}
+@keyframes orb-pop {
+  0%   { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* ---------- twinkle stars ---------- */
+.star {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: #fff;
+  opacity: 0;
+  animation: twinkle 4s steps(8) infinite;
+  image-rendering: pixelated;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; }
+  50%      { opacity: 0.95; }
+}
+
+/* ---------- floating Z's when sleeping ---------- */
+.zzz {
+  position: absolute;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: #fff;
+  text-shadow: 2px 2px 0 var(--ink);
+  animation: zz-rise 3s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes zz-rise {
+  0%   { transform: translate(0, 0) rotate(-4deg); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translate(22px, -50px) rotate(8deg); opacity: 0; }
+}
+
+/* ---------- floating hearts ---------- */
+.heart {
+  position: absolute;
+  font-size: 14px;
+  color: #FF7E73;
+  text-shadow: 2px 2px 0 var(--ink);
+  pointer-events: none;
+  animation: heart-rise 1.6s ease-out forwards;
+}
+@keyframes heart-rise {
+  0%   { transform: translateY(0) scale(0.6); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translateY(-70px) scale(1.2); opacity: 0; }
+}
+
+/* ---------- shake (low stat warning) ---------- */
+.shake { animation: shake 0.6s steps(4) infinite; }
+@keyframes shake {
+  0%, 100% { transform: translate(0,0); }
+  25% { transform: translate(-1px, 0); }
+  50% { transform: translate(1px, 0); }
+  75% { transform: translate(0, -1px); }
+}
+
+.warn-glow { animation: warn-pulse 1.4s steps(2) infinite; }
+@keyframes warn-pulse {
+  0%, 100% { background: rgba(255,107,53,0); }
+  50%      { background: rgba(255,107,53,0.10); }
+}
+
+/* ---------- pixel sun & cloud (drift) ---------- */
+.cloud-drift { animation: cloud-drift 60s linear infinite; }
+@keyframes cloud-drift {
+  0%   { transform: translateX(-20%); }
+  100% { transform: translateX(120%); }
+}
+.cloud-drift.slow { animation-duration: 90s; animation-delay: -25s; }
+
+.sun-pulse { animation: sun-pulse 4s steps(2) infinite; }
+@keyframes sun-pulse {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.15); }
+}
+
+/* ---------- modern chip (outside screen) ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(42,31,24,0.06);
+  border: 1px solid transparent;
+  padding: 4px 9px;
+  color: rgba(42,31,24,0.75);
+  border-radius: 999px;
+}
+.chip.solid {
+  background: var(--ink);
+  color: var(--chalk);
+}
+.chip.accent {
+  background: rgba(255,107,53,0.12);
+  color: #B43E0F;
+}
+
+/* in-screen chip — keeps pixel feel */
+.chip-pixel {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  letter-spacing: 0.05em;
+  background: var(--chalk);
+  border: 1px solid var(--ink);
+  padding: 3px 5px;
+  color: var(--ink);
+  box-shadow: 1px 1px 0 0 var(--ink);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.chip-pixel.solid { background: var(--ink); color: var(--chalk); }
+
+/* breathing screen tint */
+.screen-pulse { animation: screen-pulse 6s ease-in-out infinite; }
+@keyframes screen-pulse {
+  0%, 100% { filter: brightness(1.0); }
+  50%      { filter: brightness(1.06); }
+}
+
+/* shimmer reveal */
+.shimmer-once { position: relative; overflow: hidden; }
+.shimmer-once::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.45) 45%, transparent 60%);
+  animation: shimmer 1.6s ease-out 1;
+}
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.emoji-pixel { image-rendering: auto; }
+
+/* soft icon container outside screen */
+.icon-soft {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #FFF6E5, #FFE7C5);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+}

@@ -1,0 +1,52 @@
+export const SPELLS = [
+  {
+    id: 'ember_breath',
+    name: 'Ember Breath',
+    icon: '🔥',
+    cost: 10,
+    cooldown: 30, // seconds
+    unlockMagic: 0,
+    description: 'A warm gout of flame stirs the grove and steadies the heart.',
+    effects: { harmony: 15 },
+    animation: 'flame-sweep',
+    flavor: 'A starter spell every Embercub knows by instinct.',
+  },
+  {
+    id: 'warmth',
+    name: 'Warmth',
+    icon: '✨',
+    cost: 15,
+    cooldown: 60,
+    unlockMagic: 25,
+    description: 'A golden hush, soft as afternoon sun, settles over you both.',
+    effects: { aura: 20 },
+    animation: 'golden-glow',
+    flavor: 'Said to mend small sadnesses.',
+  },
+  {
+    id: 'forge_heart',
+    name: 'Forge Heart',
+    icon: '🌋',
+    cost: 30,
+    cooldown: 600,
+    unlockMagic: 50,
+    description: 'A rare reforging. Every part of Rosie hums brighter.',
+    effects: { vitality: 10, rest: 10, aura: 10, harmony: 10, bond: 10 },
+    animation: 'forge-pulse',
+    flavor: 'Whispered through the kiln-lined caves of old drakes.',
+  },
+  {
+    id: 'drakes_roar',
+    name: "Drake's Roar",
+    icon: '👑',
+    cost: 40,
+    cooldown: 300,
+    unlockMagic: 75,
+    description: 'A roar that shakes the leaves and binds two hearts as one.',
+    effects: { bond: 20 },
+    animation: 'ember-burst',
+    flavor: 'Only drakes who have been truly loved can summon it.',
+  },
+];
+
+export const SPELL_BY_ID = Object.fromEntries(SPELLS.map((s) => [s.id, s]));
